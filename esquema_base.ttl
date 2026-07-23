@@ -1,0 +1,107 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sdv: <http://example.org/stardew#> .
+
+sdv:Item a owl:Class ; rdfs:label "Item Geral" .
+sdv:Person a owl:Class ; rdfs:label "Pessoa" .
+sdv:Place a owl:Class ; rdfs:label "Localização" .
+sdv:Environment a owl:Class ; rdfs:label "Condição Ambiental" .
+
+# Subclasses Nível 2
+sdv:Fish a owl:Class ;
+    rdfs:subClassOf sdv:Item ;
+    owl:disjointWith sdv:Villager ;
+    rdfs:label "Peixe" .
+
+sdv:Dish a owl:Class ;
+    rdfs:subClassOf sdv:Item ;
+    rdfs:label "Prato Culinário" .
+
+sdv:Villager a owl:Class ;
+    rdfs:subClassOf sdv:Person ;
+    rdfs:label "Aldeão (NPC)" .
+
+sdv:FishingSpot a owl:Class ;
+    rdfs:subClassOf sdv:Place ;
+    rdfs:label "Local de Pesca" .
+
+sdv:Season a owl:Class ;
+    rdfs:subClassOf sdv:Environment ;
+    rdfs:label "Estação do Ano" .
+
+sdv:Weather a owl:Class ;
+    rdfs:subClassOf sdv:Environment ;
+    rdfs:label "Clima" .
+
+
+sdv:caughtIn a owl:ObjectProperty ;
+    rdfs:domain sdv:Fish ;
+    rdfs:range sdv:FishingSpot .
+
+sdv:hasFish a owl:ObjectProperty ;
+    owl:inverseOf sdv:caughtIn ;
+    rdfs:domain sdv:FishingSpot ;
+    rdfs:range sdv:Fish .
+
+sdv:requiresSeason a owl:ObjectProperty ;
+    rdfs:domain sdv:Fish ;
+    rdfs:range sdv:Season .
+
+sdv:requiresWeather a owl:ObjectProperty ;
+    rdfs:domain sdv:Fish ;
+    rdfs:range sdv:Weather .
+
+sdv:lovedBy a owl:ObjectProperty ;
+    rdfs:domain sdv:Item ;
+    rdfs:range sdv:Villager .
+
+sdv:lovesItem a owl:ObjectProperty ;
+    owl:inverseOf sdv:lovedBy ;
+    rdfs:domain sdv:Villager ;
+    rdfs:range sdv:Item .
+
+sdv:usedInDish a owl:ObjectProperty ;
+    rdfs:domain sdv:Fish ;
+    rdfs:range sdv:Dish .
+
+sdv:adjacentTo a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:domain sdv:Place ;
+    rdfs:range sdv:Place .
+
+sdv:locatedWithin a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:domain sdv:Place ;
+    rdfs:range sdv:Place .
+
+# Datatype Properties
+sdv:sellPrice a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain sdv:Item ;
+    rdfs:range xsd:integer .
+
+sdv:difficulty a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain sdv:Fish ;
+    rdfs:range xsd:integer .
+
+sdv:energyRestore a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain sdv:Dish ;
+    rdfs:range xsd:integer .
+
+sdv:minTime a owl:DatatypeProperty ;
+    rdfs:domain sdv:Fish ;
+    rdfs:range xsd:integer .
+
+sdv:maxTime a owl:DatatypeProperty ;
+    rdfs:domain sdv:Fish ;
+    rdfs:range xsd:integer .
+
+
+sdv:StardewValleyRegion a sdv:Place ; rdfs:label "Stardew Valley Region" .
+
+sdv:Spring a sdv:Season ; rdfs:label "Spring" .
+sdv:Summer a sdv:Season ; rdfs:label "Summer" .
+sdv:Fall a sdv:Season ; rdfs:label "Fall" .
+sdv:Winter a sdv:Season ; rdfs:label "Winter" .
+
+sdv:Sunny a sdv:Weather ; rdfs:label "Sunny" .
+sdv:Rainy a sdv:Weather ; rdfs:label "Rainy" .
