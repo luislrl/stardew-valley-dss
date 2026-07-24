@@ -4,12 +4,18 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sdv: <http://example.org/stardew#> .
 
-sdv:Item a owl:Class ; rdfs:label "Item Geral" .
-sdv:Person a owl:Class ; rdfs:label "Pessoa" .
-sdv:Place a owl:Class ; rdfs:label "Localização" .
-sdv:Environment a owl:Class ; rdfs:label "Condição Ambiental" .
+# Hierarquia de classes
 
-# Subclasses Nível 2
+# Raiz
+sdv:StardewEntity a owl:Class ; rdfs:label "Entidade do Jogo" .
+
+# Nível 1
+sdv:Item a owl:Class ; rdfs:subClassOf sdv:StardewEntity ; rdfs:label "Item Geral" .
+sdv:Person a owl:Class ; rdfs:subClassOf sdv:StardewEntity ; rdfs:label "Pessoa" .
+sdv:Place a owl:Class ; rdfs:subClassOf sdv:StardewEntity ; rdfs:label "Localização" .
+sdv:Environment a owl:Class ; rdfs:subClassOf sdv:StardewEntity ; rdfs:label "Condição Ambiental" .
+
+# Nível 2
 sdv:Fish a owl:Class ;
     rdfs:subClassOf sdv:Item ;
     owl:disjointWith sdv:Villager ;
@@ -35,6 +41,7 @@ sdv:Weather a owl:Class ;
     rdfs:subClassOf sdv:Environment ;
     rdfs:label "Clima" .
 
+# 2. Propriedades
 
 sdv:caughtIn a owl:ObjectProperty ;
     rdfs:domain sdv:Fish ;
@@ -74,7 +81,6 @@ sdv:locatedWithin a owl:ObjectProperty, owl:TransitiveProperty ;
     rdfs:domain sdv:Place ;
     rdfs:range sdv:Place .
 
-# Datatype Properties
 sdv:sellPrice a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:domain sdv:Item ;
     rdfs:range xsd:integer .
@@ -87,21 +93,83 @@ sdv:energyRestore a owl:DatatypeProperty, owl:FunctionalProperty ;
     rdfs:domain sdv:Dish ;
     rdfs:range xsd:integer .
 
-sdv:minTime a owl:DatatypeProperty ;
-    rdfs:domain sdv:Fish ;
-    rdfs:range xsd:integer .
+# 3. Instâncias
 
-sdv:maxTime a owl:DatatypeProperty ;
-    rdfs:domain sdv:Fish ;
-    rdfs:range xsd:integer .
-
-
-sdv:StardewValleyRegion a sdv:Place ; rdfs:label "Stardew Valley Region" .
-
+# Ambientes
 sdv:Spring a sdv:Season ; rdfs:label "Spring" .
 sdv:Summer a sdv:Season ; rdfs:label "Summer" .
 sdv:Fall a sdv:Season ; rdfs:label "Fall" .
 sdv:Winter a sdv:Season ; rdfs:label "Winter" .
-
 sdv:Sunny a sdv:Weather ; rdfs:label "Sunny" .
 sdv:Rainy a sdv:Weather ; rdfs:label "Rainy" .
+
+# Locais
+sdv:StardewValleyRegion a sdv:Place ; rdfs:label "Stardew Valley Region" .
+sdv:Ocean a sdv:FishingSpot ; rdfs:label "Ocean" ; sdv:locatedWithin sdv:StardewValleyRegion .
+sdv:River a sdv:FishingSpot ; rdfs:label "River" ; sdv:locatedWithin sdv:StardewValleyRegion .
+sdv:MountainLake a sdv:FishingSpot ; rdfs:label "Mountain Lake" ; sdv:locatedWithin sdv:StardewValleyRegion .
+
+# Peixes
+sdv:Pufferfish a sdv:Fish ;
+    rdfs:label "Pufferfish" ;
+    sdv:difficulty 80 ;
+    sdv:sellPrice 200 ;
+    sdv:requiresSeason sdv:Summer ;
+    sdv:requiresWeather sdv:Sunny ;
+    sdv:caughtIn sdv:Ocean .
+
+sdv:Anchovy a sdv:Fish ;
+    rdfs:label "Anchovy" ;
+    sdv:difficulty 30 ;
+    sdv:sellPrice 30 ;
+    sdv:requiresSeason sdv:Spring, sdv:Fall ;
+    sdv:caughtIn sdv:Ocean .
+
+sdv:Tuna a sdv:Fish ;
+    rdfs:label "Tuna" ;
+    sdv:difficulty 70 ;
+    sdv:sellPrice 100 ;
+    sdv:requiresSeason sdv:Summer, sdv:Winter ;
+    sdv:caughtIn sdv:Ocean .
+
+sdv:LargemouthBass a sdv:Fish ;
+    rdfs:label "Largemouth Bass" ;
+    sdv:difficulty 50 ;
+    sdv:sellPrice 100 ;
+    sdv:requiresSeason sdv:Spring, sdv:Summer, sdv:Fall, sdv:Winter ;
+    sdv:caughtIn sdv:MountainLake .
+
+sdv:Bream a sdv:Fish ;
+    rdfs:label "Bream" ;
+    sdv:difficulty 35 ;
+    sdv:sellPrice 45 ;
+    sdv:requiresSeason sdv:Spring, sdv:Summer, sdv:Fall, sdv:Winter ;
+    sdv:caughtIn sdv:River .
+
+# Pratos
+sdv:FriedEgg a sdv:Dish ; rdfs:label "Fried Egg" ; sdv:sellPrice 35 ; sdv:energyRestore 50 .
+sdv:Omelet a sdv:Dish ; rdfs:label "Omelet" ; sdv:sellPrice 125 ; sdv:energyRestore 100 .
+sdv:Salad a sdv:Dish ; rdfs:label "Salad" ; sdv:sellPrice 110 ; sdv:energyRestore 113 .
+sdv:Sashimi a sdv:Dish ; rdfs:label "Sashimi" ; sdv:sellPrice 75 ; sdv:energyRestore 75 .
+sdv:MakiRoll a sdv:Dish ; rdfs:label "Maki Roll" ; sdv:sellPrice 220 ; sdv:energyRestore 100 .
+
+# NPCs
+sdv:Abigail a sdv:Villager ;
+    rdfs:label "Abigail" ;
+    sdv:lovesItem sdv:Pufferfish .
+
+sdv:Alex a sdv:Villager ;
+    rdfs:label "Alex" ;
+    sdv:lovesItem sdv:SalmonDinner .
+
+sdv:Caroline a sdv:Villager ;
+    rdfs:label "Caroline" ;
+    sdv:lovesItem sdv:FishTaco .
+
+sdv:Demetrius a sdv:Villager ;
+    rdfs:label "Demetrius" ;
+    sdv:lovesItem sdv:IceCream .
+
+sdv:Linus a sdv:Villager ;
+    rdfs:label "Linus" ;
+    sdv:lovesItem sdv:DishOTheSea .
