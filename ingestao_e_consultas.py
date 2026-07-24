@@ -183,13 +183,17 @@ print("▶ S7 (DELETE): Removido o 'sellPrice' de peixes que valem menos de 75g 
 
 g.update("""
     PREFIX sdv: <http://example.org/stardew#>
+    PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+    
     DELETE { ?fish sdv:sellPrice ?oldPrice . }
     INSERT { ?fish sdv:sellPrice ?newPrice . }
     WHERE {
         ?fish a sdv:Fish ; sdv:sellPrice ?oldPrice .
-        BIND (xsd:integer(?oldPrice * 1.25) AS ?newPrice)
+        
+        BIND (xsd:integer(ROUND(?oldPrice * 1.25)) AS ?newPrice)
     }
 """)
+
 novo_preco_pufferfish = g.value(SDV.Pufferfish, SDV.sellPrice)
-print(f"▶ S8 (DELETE/INSERT): Simulação da Profissão 'Fisher' (nível 5) aplicada! Preço do Pufferfish subiu de 200g para {novo_preco_pufferfish}g.")
-print("\n✨ Fim da execução!")
+print(f"  S8 (DELETE/INSERT): Simulação da Profissão 'Fisher' (nível 5) aplicada! Preço do Pufferfish subiu de 200g para {novo_preco_pufferfish}g.")
+print("\n  Fim da execução!")
