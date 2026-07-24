@@ -8,7 +8,7 @@ from rdflib.namespace import RDF, RDFS, XSD
 SDV = Namespace("http://example.org/stardew#")
 g = Graph()
 
-ttl_file = "esquema_base.ttl"
+ttl_file = "ontologia/esquema_base.ttl"
 if not os.path.exists(ttl_file):
     raise FileNotFoundError(f"Arquivo '{ttl_file}' não encontrado.")
 
@@ -18,9 +18,9 @@ def load_json_data(filepath):
     if not os.path.exists(filepath): return []
     with open(filepath, 'r', encoding='utf-8') as f: return json.load(f)
 
-fish_data = load_json_data('fish.json')
-dishes_data = load_json_data('dishes.json')
-villagers_data = load_json_data('villagers.json')
+fish_data = load_json_data('data/fish.json')
+dishes_data = load_json_data('data/cooking.json') 
+villagers_data = load_json_data('data/villagers.json')
 
 # 2. FUNÇÕES DE HIGIENIZAÇÃO
 def sanitize_uri(name: str) -> URIRef:
@@ -85,7 +85,7 @@ for villager in villagers_data:
         g.add((uri, SDV.lovesItem, gift_uri))
         g.add((gift_uri, SDV.lovedBy, uri))
 
-print(f"✅ Ingestão Completa. Triplas em memória: {len(g)}\n")
+print(f"Ingestão Completa. Triplas em memória: {len(g)}\n")
 
 # Triplas
 print("=== PARTE 1: g.triples() ===")
